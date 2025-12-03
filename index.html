@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>60 Questions — Exact Wording Quiz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  :root { --bg:#f4f6f9; --card:#ffffff; --muted:#666; --accent:#2b7cff; }
+  body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); margin:0; padding:24px;}
+  header{max-width:1100px;margin:0 auto 18px;}
+  h1{margin:0;font-size:20px;text-align:center;}
+  .source{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;}
+  .scoreBox{max-width:1100px;margin:12px auto;padding:10px;background:var(--card);border-radius:8px;box-shadow:0 6px 18px rgba(12,20,40,0.06);text-align:center;font-weight:600;}
+  #quiz{max-width:1100px;margin:18px auto 120px;}
+  .card{background:var(--card);padding:18px;border-radius:10px;margin-bottom:14px;box-shadow:0 6px 18px rgba(12,20,40,0.04);}
+  .qtext{white-space:pre-wrap;margin-bottom:12px;font-size:15px;}
+  .opts{display:block;}
+  .opt{
+    padding:10px 12px;border-radius:8px;border:1px solid #d7dbe0;margin:8px 0;cursor:pointer;
+    transition:all .18s; background:transparent;
+  }
+  .opt:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(11,22,60,0.04);}
+  .opt.correct{background:#e8f8ea;border-color:#50b96b;color:#064d26;}
+  .opt.wrong{background:#ffecec;border-color:#ff6b6b;color:#5a1717;}
+  .controls{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .btn{padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer;}
+  .btn.hide{background:#666;}
+  .answer{display:none;margin-top:10px;padding:10px;border-left:4px solid #50b96b;background:#f1fff3;border-radius:6px;color:#064d26;font-weight:600;}
+  .meta{margin-top:8px;font-size:13px;color:var(--muted);}
+  .small{font-size:13px;color:var(--muted);margin-left:auto;}
+  @media (max-width:640px){body{padding:12px}.card{padding:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>60 Questions — Exact Wording (Interactive)</h1>
+  <div class="source">Questions sourced from the PDF you uploaded. (See file reference.) :contentReference[oaicite:1]{index=1}</div>
+</header>
+
+<div class="scoreBox">Score: <span id="score">0</span> / 60</div>
+
+<div id="quiz"></div>
+
+<script>
+/*
+  Exact wording questions (as provided). Each item: { q: "full text", opts: [ ... ], a: index }
+  I've preserved the exact options text as you supplied.
+*/
+
+// QUESTIONS 1 - 60 (exact wording)
+const questions = [
+/* 1 */
+{
+  q: `Which of the following criteria is NOT used to assign a species to a specific IUCN Red List category?`,
+  opts: [
+    `Degree of fragmentation of habitat`,
+    `Rate of decline in population`,
+    `Area of occupancy`,
+    `Economic value of the species`
+  ],
+  a: 3
+},
+/* 2 */
+{
+  q: `Which of the following is NOT a direct benefit provided by ecosystems?`,
+  opts: [
+    `Provisioning services`,
+    `Economic services`,
+    `Cultural services`,
+    `Regulating services`
+  ],
+  a: 1
+},
+/* 3 */
+{
+  q: `What was the main objective of the Millennium Ecosystem Assessment (MA)?`,
+  opts: [
+    `To assess the economic value of ecosystem services worldwide.`,
+    `To provide policymakers with scientific information on the consequences of ecosystem change.`,
+    `To evaluate the impact of human activities on biodiversity loss.`,
+    `To develop strategies for sustainable management of natural resources.`
+  ],
+  a: 1
+},
+/* 4 */
+{
+  q: `Which of the following statements best describes the concept of resilience as defined by the Millennium Ecosystem Assessment?\nThe capacity of an ecosystem to recover quickly after a major disturbance.\n\nThe measure of an ecosystem's productivity and biomass.\n\nThe ability of an ecosystem to adapt and transform in response to changing conditions.\n\nThe ability of an ecosystem to absorb disturbances without losing its basic functions and structures.`,
+  opts: [
+    `The capacity of an ecosystem to recover quickly after a major disturbance.`,
+    `The measure of an ecosystem's productivity and biomass.`,
+    `The ability of an ecosystem to adapt and transform in response to changing conditions.`,
+    `The ability of an ecosystem to absorb disturbances without losing its basic functions and structures.`
+  ],
+  a: 3
+},
+/* 5 */
+{
+  q: `Which of the following factors does NOT influence the biodiversity of an ecosystem?`,
+  opts: [
+    `Genetic drift`,
+    `Invasive species`,
+    `Habitat destruction`,
+    `Climate change`
+  ],
+  a: 0
+},
+/* 6 */
+{
+  q: `What is the term used to describe the variety of genes within a single species?`,
+  opts: [
+    `Genetic diversity`,
+    `Species diversity`,
+    `Ecosystem diversity`,
+    `Functional diversity`
+  ],
+  a: 0
+},
+/* 7 */
+{
+  q: `Which of the following is an example of an ecosystem service provided by biodiversity?`,
+  opts: [
+    `Waste disposal`,
+    `Carbon sequestration`,
+    `Industrial development`,
+    `Fossil fuel extraction`
+  ],
+  a: 1
+},
+/* 8 */
+{
+  q: `What is the primary objective of a biosphere reserve?`,
+  opts: [
+    `Research and Education`,
+    `Sustainable development`,
+    `Conservation of biodiversity`,
+    `Ecotourism promotion`
+  ],
+  a: 2
+},
+/* 9 */
+{
+  q: `Which organization is responsible for designating and managing biosphere reserves globally?`,
+  opts: [
+    `United Nations Educational, Scientific and Cultural Organization (UNESCO)`,
+    `World Wildlife Fund (WWF)`,
+    `United Nations Environment Programme (UNEP)`,
+    `International Union for Conservation of Nature (IUCN)`
+  ],
+  a: 0
+},
+/* 10 */
+{
+  q: `A species listed as data deficient is not at great extinction risk \nTrue\n\nFalse`,
+  opts: [
+    `True`,
+    `False`
+  ],
+  a: 1
+},
+/* 11 */
+{
+  q: `What is yellowcake?`,
+  opts: [
+    `A processed form of uranium ore`,
+    `A type of yellow pigment used in painting`,
+    `A type of cheese`,
+    `A variety of gold ore`
+  ],
+  a: 0
+},
+/* 12 */
+{
+  q: `Which radioactive isotope is commonly used as fuel in nuclear reactors?`,
+  opts: [
+    `Carbon-14`,
+    `Cesium-137`,
+    `Uranium-235`,
+    `Plutonium-239`
+  ],
+  a: 2
+},
+/* 13 */
+{
+  q: `Minamata disease is caused by exposure to which toxic substance?`,
+  opts: [
+    `Arsenic`,
+    `Cadmium`,
+    `Lead`,
+    `Methyl Mercury`
+  ],
+  a: 3
+},
+/* 14 */
+{
+  q: `Which of the following pollutants is a primary cause of eutrophication in water bodies?`,
+  opts: [
+    `Heavy metals`,
+    `Nitrogen and phosphorus`,
+    `Pathogens`,
+    `Organic chemicals`
+  ],
+  a: 1
+},
+/* 15 */
+{
+  q: `Which of the following is a consequence of eutrophication in aquatic ecosystems?`,
+  opts: [
+    `Reduced algal growth`,
+    `Oxygen depletion`,
+    `Increased biodiversity`,
+    `Enhanced water clarity`
+  ],
+  a: 1
+},
+/* 16 */
+{
+  q: `Which agency is primarily responsible for regulating water contaminants in the United States?`,
+  opts: [
+    `Environmental Protection Agency (EPA)`,
+    `Centers for Disease Control and Prevention (CDC)`,
+    `Food and Drug Administration (FDA)`,
+    `National Institutes of Health (NIH)`
+  ],
+  a: 0
+},
+/* 17 */
+{
+  q: `Which of the following is a non-auditory effect of noise pollution on human health?`,
+  opts: [
+    `Elevated blood pressure`,
+    `Damage to hair cells in the ear`,
+    `Tinnitus`,
+    `Noise-induced hearing loss`
+  ],
+  a: 0
+},
+/* 18 */
+{
+  q: `What was the main cause of the London smog in 1952?`,
+  opts: [
+    `Carbon monoxide emissions from vehicles`,
+    `Agricultural burning of crop residues`,
+    `Coal burning for heating and power generation`,
+    `Industrial pollution from factories`
+  ],
+  a: 2
+},
+/* 19 */
+{
+  q: `Ground-level ozone is formed by the reaction of which of the following pollutants?`,
+  opts: [
+    `Volatile organic compounds (VOCs) and nitrogen oxides (NOx)`,
+    `Nitrogen dioxide (NO2) and carbon monoxide (CO)`,
+    `Particulate matter (PM) and lead (Pb)`,
+    `Carbon dioxide (CO2) and sulfur dioxide (SO2)`
+  ],
+  a: 0
+},
+/* 20 */
+{
+  q: `Atherosclerosis is a condition characterized by:`,
+  opts: [
+    `Inflammation of the liver`,
+    `Hardening of the arteries`,
+    `Formation of blood clots`,
+    `Enlargement of the heart`
+  ],
+  a: 1
+},
+/* 21 */
+{
+  q: `Which of the following IPCC working groups primarily focuses on assessing options for mitigating climate change?`,
+  opts: [
+    `Working Group III`,
+    `Working Group II`,
+    `Working Group I`
+  ],
+  a: 0
+},
+/* 22 */
+{
+  q: `Which of the following greenhouse gases has the highest Global Warming Potential (GWP)?`,
+  opts: [
+    `Hydrofluorocarbons (HFCs)`,
+    `Methane (CH4)`,
+    `Nitrous Oxide (N2O)`,
+    `Carbon Dioxide (CO2)`
+  ],
+  a: 0
+},
+/* 23 */
+{
+  q: `Which of the following regions is most vulnerable to the impacts of melting permafrost?`,
+  opts: [
+    `Tropical rainforests`,
+    `Coastal areas`,
+    `Mountainous regions`,
+    `Arctic regions`
+  ],
+  a: 3
+},
+/* 24 */
+{
+  q: `Which of the following factors can contribute to the urban heat island effect during a heatwave?`,
+  opts: [
+    `High albedo surfaces`,
+    `Increased cloud cover`,
+    `Vegetation abundance`,
+    `Waste heat from human activities`
+  ],
+  a: 3
+},
+/* 25 */
+{
+  q: `Which of the following are a direct result of climate change?`,
+  opts: [
+    `Rising sea levels`,
+    `Shifting plant and animal ranges`,
+    `Reductions in glaciers and permanent ice cover`,
+    `Changes in crop production`,
+    `A, B, C, and D`,
+    `A and D`
+  ],
+  a: 4
+},
+/* 26 */
+{
+  q: `Which of the following is the greenhouse gas we emit in the largest quantities?`,
+  opts: [
+    `Methane`,
+    `Carbon monoxide`,
+    `Nitrous oxides`,
+    `Carbon dioxide`,
+    `F-gases`
+  ],
+  a: 3
+},
+/* 27 */
+{
+  q: `Human deaths due to impacts of climate change are not presently occurring, and are only projected to occur after the year 2030.\n\nTrue\n\n\nFalse`,
+  opts: [
+    `True`,
+    `False`
+  ],
+  a: 1
+},
+/* 28 */
+{
+  q: `Which of the following principles is a fundamental aspect of the Paris Agreement's approach to addressing climate change?`,
+  opts: [
+    `Polluter Pays Principle`,
+    `Common but Differentiated Responsibilities and Respective Capacities (CBDR-RC)`,
+    `Equity and Justice`,
+    `Precautionary Principle`
+  ],
+  a: 1
+},
+/* 29 */
+{
+  q: `Which of the following best describes the concept of overshoot in relation to Earth's carrying capacity?`,
+  opts: [
+    `D) When population growth is balanced with sustainable resource consumption.`,
+    `A) When the population exceeds the maximum sustainable limit of available resources.`,
+    `B) When technological advancements allow the population to surpass natural resource limitations.`,
+    `C) When economic growth is achieved without depleting natural resources.`
+  ],
+  a: 1
+},
+/* 30 */
+{
+  q: `The first explicit definition of sustainable development, published in 1987 in the Bruntland report “Our Common Future” includes three key elements, which ones:`,
+  opts: [
+    `Resilience to change, fulfilling future needs, equality across generations`,
+    `The need for continuous economic growth, the ability to adapt quickly to change, the role of youths`,
+    `Differences between the global North and global South, the need to act now, the idea of environmental limitations `,
+    `Fulfilling current and future needs, the idea of environmental limitations, inter-generational responsibility`
+  ],
+  a: 3
+},
+/* 31 */
+{
+  q: `The sustainable development goals (SDGs) are the part of 2030 Agenda for Sustainable Development. The 2030 Agenda describes: `,
+  opts: [
+    `17 Sustainable Development Goals (SDGs) and 201 targets`,
+    `15 Sustainable Development Goals (SDGs) and 196 targets`,
+    `16 Sustainable Development Goals (SDGs) and 169 targets`,
+    `17 Sustainable Development Goals (SDGs) and 169 targets`
+  ],
+  a: 3
+},
+/* 32 */
+{
+  q: `The sustainable development goals (SDGs) go further than the earlier Millennium Development Goals (MDGs) by addressing the root causes of poverty and the universal need for development that works for all people?\n\nTrue \n\n\nFalse`,
+  opts: [
+    `True`,
+    `False`
+  ],
+  a: 0
+},
+/* 33 */
+{
+  q: `The Sustainable Development Goals (SDGs) are clustered in 5 areas, known as the 5Ps’ of the 2030 Agenda: people, planet, prosperity, peace, and partnership.\n\nFalse\n\n\nTrue `,
+  opts: [
+    `False`,
+    `True`
+  ],
+  a: 1
+},
+/* 34 */
+{
+  q: `Which planetary boundaries are considered no longer within safe operating spaces for humanity?`,
+  opts: [
+    `Climate change, loss of biosphere integrity (biodiversity), land-system change, and biogeochemical flows (nitrogen and phosphorus imbalance)`,
+    `Land-system change, ocean acidification, biogeochemic flows`,
+    `Only climate change`,
+    `Climate change, stratospheric ozone depletion, freshwater use`
+  ],
+  a: 0
+},
+/* 35 */
+{
+  q: `Which of the following factors can contribute to urban flooding?`,
+  opts: [
+    `Low rainfall intensity`,
+    `Rapid snowmelt`,
+    `River channel widening`,
+    `Impermeable surfaces`
+  ],
+  a: 3
+},
+/* 36 */
+{
+  q: `What is the primary factor responsible for the formation of cyclones?`,
+  opts: [
+    `High atmospheric pressure`,
+    `Low sea surface temperature`,
+    `Strong vertical wind shear`,
+    `Warm sea surface temperature`
+  ],
+  a: 3
+},
+/* 37 */
+{
+  q: `Earthquakes are characteristic of which type of plate boundary?`,
+  opts: [
+    `All types of plate boundaries`,
+    ` Convergent plate boundary`,
+    `Divergent plate boundary`,
+    `Transform plate boundary`
+  ],
+  a: 0
+},
+/* 38 */
+{
+  q: `Which type of seismic waves are responsible for the most destruction during an earthquake?`,
+  opts: [
+    `Surface waves`,
+    `Rayleigh waves`,
+    `Secondary (S) waves`,
+    `Primary (P) waves`
+  ],
+  a: 0
+},
+/* 39 */
+{
+  q: `What is the International Nuclear Event Scale (INES) used for?`,
+  opts: [
+    `Evaluating the economic cost of nuclear accidents`,
+    `Assessing the environmental impact of nuclear disasters`,
+    `Communicating the severity of nuclear incidents`,
+    `Measuring the release of radioactive materials during a disaster`
+  ],
+  a: 2
+},
+/* 40 */
+{
+  q: `What year did the Chernobyl disaster occur?`,
+  opts: [
+    `1990`,
+    `1988`,
+    `1986`,
+    `1984`
+  ],
+  a: 2
+},
+/* 41 */
+{
+  q: `What is the key difference between an epidemic and a pandemic?`,
+  opts: [
+    `The severity of the disease`,
+    `The geographic extent of the disease`,
+    `The availability of vaccines`,
+    `The involvement of international organizations`
+  ],
+  a: 1
+},
+/* 42 */
+{
+  q: `Where did the largest and deadliest Ebola outbreak in history occur?`,
+  opts: [
+    `West Africa`,
+    `East Asia`,
+    `South America`,
+    `Central Europe`
+  ],
+  a: 0
+},
+/* 43 */
+{
+  q: `Which animal is considered to be the natural reservoir of the Ebola virus?`,
+  opts: [
+    `Mosquitoes`,
+    `Monkeys`,
+    `Dogs`,
+    `Bats`
+  ],
+  a: 3
+},
+/* 44 */
+{
+  q: `Which of the following measures is crucial in controlling the spread of Ebola virus disease?`,
+  opts: [
+    `Vaccination of all individuals in affected areas`,
+    `Implementation of mosquito control measures`,
+    `Use of antiviral medications`,
+    `Quarantine of infected individuals`
+  ],
+  a: 3
+},
+/* 45 */
+{
+  q: `Which of the following diseases is considered a zoonosis?`,
+  opts: [
+    `Malaria`,
+    `Diabetes`,
+    `Influenza`,
+    `Hypertension`
+  ],
+  a: 2
+},
+/* 46 */
+{
+  q: `What is the primary mode of transmission for most zoonotic diseases?`,
+  opts: [
+    `Ingestion of contaminated food`,
+    `Exposure to infected animals or their products`,
+    `Inhalation of airborne pathogens`,
+    `Direct contact with infected humans`
+  ],
+  a: 1
+},
+/* 47 */
+{
+  q: `Planning is part of which phase of the emergency management cycle?`,
+  opts: [
+    `Preparedness`,
+    `Response`,
+    `Mitigation`,
+    `Recovery`
+  ],
+  a: 0
+},
+/* 48 */
+{
+  q: `What is the primary objective of the mitigation phase in the disaster management cycle?`,
+  opts: [
+    `Implementing measures to reduce or prevent future risks and impacts`,
+    `Restoring normalcy and rebuilding infrastructure after a disaster`,
+    `Providing immediate response and relief to affected individuals`,
+    `Assessing damages and losses after a disaster occurs`
+  ],
+  a: 0
+},
+/* 49 */
+{
+  q: `Which of the following is an example of a structural mitigation measure?`,
+  opts: [
+    `Emergency evacuation plans`,
+    `Early warning systems`,
+    `Retrofitting buildings to withstand earthquakes`,
+    `Training first responders`
+  ],
+  a: 2
+},
+/* 50 */
+{
+  q: `What is the purpose of conducting risk assessments during the mitigation phase?`,
+  opts: [
+    `Evaluating the Effectiveness of response operations`,
+    `Estimating the financial costs of recovery and reconstruction`,
+    `Monitoring the progress of mitigation activities`,
+    `Identifying and analyzing potential hazards and vulnerabilities`
+  ],
+  a: 3
+},
+/* 51 */
+{
+  q: `What is the main goal of the preparedness phase in the disaster management cycle?`,
+  opts: [
+    `Assessing damages and losses after a disaster occurs`,
+    `Implementing measures to reduce or prevent future risks and impacts`,
+    `Providing immediate response and relief to affected individuals`,
+    `Enhancing readiness and response capabilities before a disaster`
+  ],
+  a: 3
+},
+/* 52 */
+{
+  q: `Which of the following is an example of a preparedness measure?`,
+  opts: [
+    `Conducting damage assessments post-disaster`,
+    `Stockpiling emergency supplies and resources`,
+    `Providing medical treatment to injured individuals`,
+    `Rebuilding damaged infrastructure after a disaster`
+  ],
+  a: 1
+},
+/* 53 */
+{
+  q: `What is the purpose of conducting damage assessments during the recovery phase?`,
+  opts: [
+    `Assessing the extent of damages and losses caused by the disaster`,
+    `Identifying potential hazards and vulnerabilities`,
+    `Coordinating search and rescue operations`,
+    `Evaluating the effectiveness of response operations`
+  ],
+  a: 0
+},
+/* 54 */
+{
+  q: `What is the correct sequence of phases in the disaster management cycle?`,
+  opts: [
+    `Response, Recovery, Mitigation, Preparedness`,
+    `Mitigation, Preparedness, Response, Recovery`,
+    `Recovery, Mitigation, Preparedness, Response`,
+    `Preparedness, Response, Recovery, Mitigation`
+  ],
+  a: 1
+},
+/* 55 */
+{
+  q: `You and a friend listen to a press conference on television where the Director of the Centers for Disease Control and Prevention provides an update on the COVID-19 response and additional guidance they will be releasing. In this scenario, what is the information source?`,
+  opts: [
+    `Your friend`,
+    `Centers for Disease Control and Prevention`,
+    `Television`,
+    `Website`
+  ],
+  a: 1
+},
+/* 56 */
+{
+  q: `You and a friend listen to a press conference on television where the Director of the Centers for Disease Control and Prevention provides an update on the COVID-19 response and additional guidance they will be releasing. In this scenario, what is the information channel?`,
+  opts: [
+    `Your friend`,
+    `Website`,
+    `Center for Disease Control and Prevention`,
+    `Television`
+  ],
+  a: 3
+},
+/* 57 */
+{
+  q: `What are the typical properties of municipal waste in low-income countries?`,
+  opts: [
+    `Low density (below 150 kg/m3) `,
+    `High organic fraction (above 50%)`,
+    `An elevated Low Calorific Value (LCV) (above 2500 kcal/kg) `,
+    `Low moisture content (below 25%) `
+  ],
+  a: 1
+},
+/* 58 */
+{
+  q: `Which of the following waste collection practices exist?`,
+  opts: [
+    `An audible signal (bell etc.) summons the residents to bring their waste to the collection truck.`,
+    `An audible signal (bell etc.) summons the residents to bring their waste to the landfill.`
+  ],
+  a: 0
+},
+/* 59 */
+{
+  q: `Please mark the correct statement on waste collection and transportation.`,
+  opts: [
+    `Trucks used for primary waste collection are ideal for bringing waste directly to the treatment site, even if the distance is 20km or more.`,
+    `An efficient collection system necessarily has containers positioned equally on all streets.`,
+    `Large collection trucks are always more efficient than smaller collection vehicles.`,
+    `The time needed to collect the waste can be reduced if the trucks have a function to unload the waste mechanically.`
+  ],
+  a: 3
+},
+/* 60 */
+{
+  q: `Which of the following is not a demographic factor that affects waste generation?`,
+  opts: [
+    `Age distribution`,
+    `Education level`,
+    `Income levels`,
+    `Waste composition`
+  ],
+  a: 3
+}
+];
+
+// Render quiz
+const quizDiv = document.getElementById('quiz');
+let score = 0;
+const state = Array(questions.length).fill(null); // null = not answered, { ansIndex, correctBool }
+
+function render(){
+  quizDiv.innerHTML = '';
+  questions.forEach((item, idx) => {
+    const card = document.createElement('div'); card.className = 'card'; card.id = `q${idx}`;
+    const qtext = document.createElement('div'); qtext.className = 'qtext'; qtext.innerText = `Question ${idx+1}\n${item.q}`;
+    card.appendChild(qtext);
+
+    const optsWrap = document.createElement('div'); optsWrap.className = 'opts';
+    item.opts.forEach((op, oi) => {
+      const d = document.createElement('div'); d.className = 'opt'; d.innerText = op;
+      d.dataset.q = idx; d.dataset.i = oi;
+      d.addEventListener('click', onOptionClick);
+      // if previously answered, show color
+      const st = state[idx];
+      if(st !== null){
+        if(st.ansIndex === oi && st.correct) d.classList.add('correct');
+        if(st.ansIndex === oi && !st.correct) d.classList.add('wrong');
+      }
+      optsWrap.appendChild(d);
+    });
+    card.appendChild(optsWrap);
+
+    const controls = document.createElement('div'); controls.className = 'controls';
+    const hideBtn = document.createElement('button'); hideBtn.className='btn hide'; hideBtn.innerText = 'Hide Answer';
+    hideBtn.addEventListener('click', () => hideAnswer(idx));
+    controls.appendChild(hideBtn);
+
+    const meta = document.createElement('div'); meta.className='meta';
+    // correct answer text
+    const ansDiv = document.createElement('div'); ansDiv.className='answer'; ansDiv.id = `ans${idx}`; ansDiv.innerText = `Correct Answer: ${item.opts[item.a]}`;
+    // if state exists, show answer
+    if(state[idx] !== null) ansDiv.style.display = 'block';
+
+    controls.appendChild(meta);
+    card.appendChild(controls);
+    card.appendChild(ansDiv);
+
+    quizDiv.appendChild(card);
+  });
+}
+
+function onOptionClick(e){
+  const qIndex = Number(e.currentTarget.dataset.q);
+  const optIndex = Number(e.currentTarget.dataset.i);
+
+  // if already answered and not hidden, ignore clicks (to avoid double scoring)
+  if(state[qIndex] && state[qIndex].locked) return;
+
+  const correctIndex = questions[qIndex].a;
+  const card = document.getElementById(`q${qIndex}`);
+  const allOpts = card.querySelectorAll('.opt');
+  // clear previous highlights (if any)
+  allOpts.forEach(o => { o.classList.remove('correct','wrong'); });
+
+  const isCorrect = (optIndex === correctIndex);
+
+  // scoring logic:
+  // if previously answered and counted as correct, and user clicks Hide (which decremented), then state null; but if not, prevent double score
+  if(state[qIndex] === null){
+    // first time answering -> count if correct
+    if(isCorrect){
+      score++;
+      document.getElementById('score').innerText = score;
+    }
+  } else {
+    // previously answered (but not locked) => if previously correct and we haven't hidden, do nothing to score (prevent double count)
+    if(state[qIndex].countedCorrect){ /* already counted; do not increment */ }
+    else {
+      if(isCorrect){
+        score++;
+        document.getElementById('score').innerText = score;
+      }
+    }
+  }
+
+  // update state; mark locked to prevent immediate re-click from changing score
+  state[qIndex] = { ansIndex: optIndex, correct: isCorrect, countedCorrect: isCorrect, locked: true };
+
+  // show styles
+  if(isCorrect) e.currentTarget.classList.add('correct'); else e.currentTarget.classList.add('wrong');
+
+  // reveal correct answer box
+  const ansBox = document.getElementById(`ans${qIndex}`);
+  if(ansBox) ansBox.style.display = 'block';
+
+  // unlock after short delay so user can re-click only after hide; but to keep behavior simple we keep locked true until Hide Answer pressed
+}
+
+function hideAnswer(qIndex){
+  // If previously counted a correct answer, decrement score so the user can re-attempt
+  const st = state[qIndex];
+  if(st && st.countedCorrect){
+    score = Math.max(0, score - 1);
+    document.getElementById('score').innerText = score;
+  }
+  // reset state for that question
+  state[qIndex] = null;
+  // reset display for options and hide answer
+  const card = document.getElementById(`q${qIndex}`);
+  if(!card) return;
+  const allOpts = card.querySelectorAll('.opt');
+  allOpts.forEach(o => o.classList.remove('correct','wrong'));
+  const ansBox = document.getElementById(`ans${qIndex}`);
+  if(ansBox) ansBox.style.display = 'none';
+}
+
+// initialize state array with nulls
+for(let i=0;i<questions.length;i++) state[i]=null;
+render();
+
+</script>
+
+</body>
+</html>
